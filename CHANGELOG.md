@@ -1,5 +1,11 @@
 # Änderungen
 
+## Unveröffentlicht – 2.12.2026
+
+- Fünfter Reiter **gönns** (Foodtruck gönns Slowfood, Ludwig-Boltzmann-Straße 4 im WISTA-Gelände): Adresse und Öffnungszeiten sowie Knopf zu den Tagesgerichten auf Instagram. Kein automatischer Speiseplan-Abruf.
+- Reiter typografisch an fünf Einträge auf schmalen Bildschirmen (360 px) angepasst.
+- Service-Worker-Cache `mahlzeit-v9`.
+
 ## Unveröffentlicht – 20.11.2026
 
 - Name vereinheitlicht: Manifest-Name und Seitentitel jetzt „SE Mahlzeit“.

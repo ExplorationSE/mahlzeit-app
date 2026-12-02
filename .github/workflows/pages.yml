@@ -32,8 +32,8 @@ jobs:
           node-version: 20
       - name: pdftotext für die PDF-Wochenkarte installieren
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-      - name: Speisepläne holen (Kamee, Speisemanufaktur, esswirtschaft, Mensa HU Oase)
-        # Schlägt eine Quelle fehl, bleibt deren letzter veröffentlichter Stand erhalten.
+      - name: Speisepläne holen (Kamee, Speisemanufaktur, esswirtschaft, Mensa HU Oase; nicht gönns)
+        # Schlägt eine Quelle fehl, bleibt deren letzter veröffentlichter Stand erhalten. gönns wird nicht abgerufen.
         run: node scripts/fetch-menus.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

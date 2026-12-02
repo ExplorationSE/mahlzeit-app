@@ -1,16 +1,20 @@
 'use strict';
 // SE Mahlzeit – liest nur die vorab erzeugten JSON-Dateien in data/ (siehe scripts/fetch-menus.mjs)
 const PLACES = [
-  { id: 'speisemanufaktur', tab: 'Speise\u00admanufaktur', name: 'Speisemanufaktur Adlershof',
+  { id: 'speisemanufaktur', tab: 'Speise\u00admanu\u00adfaktur', name: 'Speisemanufaktur Adlershof',
     info: [['Adresse', 'Johann-Hittorf-Str. 8 (im ZPV), 12489 Berlin'], ['Geöffnet', 'Mo–Fr 08:00–14:30 Uhr'], ['Mittag', '11:00–14:00 Uhr'], ['Bistro', 'Albert-Einstein-Str. 4, Mo–Do 07:00–15:00, Fr 07:00–14:30 Uhr']] },
   { id: 'kamee', tab: 'Kamee', name: 'Kamee Caffè & Ess Bar',
     info: [['Adresse', 'Rudower Chaussee 25, 12489 Berlin'], ['Geöffnet', 'Mo–Fr 08:00–14:00 Uhr'], ['Mittag', 'ab 11:30 Uhr, solange der Vorrat reicht'], ['Bezahlung', 'nur Barzahlung'], ['Geschlossen', 'Sa, So und Feiertage']],
     noPrices: 'Preise stehen nicht auf der Wochenkarte.' },
-  { id: 'esswirtschaft', tab: 'Ess\u00adwirtschaft', name: 'Esswirtschaft (Forum Adlershof)',
+  { id: 'esswirtschaft', tab: 'Ess\u00adwirt\u00adschaft', name: 'Esswirtschaft (Forum Adlershof)',
     info: [['Adresse', 'Rudower Chaussee 39, 12489 Berlin'], ['Geöffnet', 'Mo–Fr 09:00–15:00 Uhr'], ['Warme Küche', '11:00–14:00 Uhr']],
     noPrices: 'Preise stehen nicht auf der Wochenkarte.' },
   { id: 'mensa', tab: 'Mensa Oase', name: 'Mensa HU Oase Adlershof',
     info: [['Adresse', 'Rudower Chaussee 25 (Haus 2), 12489 Berlin'], ['Mittag', 'Mo–Fr 11:00–14:30 Uhr'], ['Bezahlung', 'MensaCard (Details beim Studierendenwerk)']] },
+  { id: 'goenns', tab: 'gönns', name: 'Foodtruck gönns Slowfood', noFetch: true,
+    instagram: 'https://www.instagram.com/goenns_slowfood/', website: 'https://www.goenns.de/',
+    info: [['Adresse', 'Ludwig-Boltzmann-Straße 4 (WISTA-Gelände), 12489 Berlin-Adlershof'],
+           ['Geöffnet', 'Mo–Fr mittags, ca. 11:30–15:00 Uhr']] },
 ];
 const TZ = 'Europe/Berlin';
 const $ = s => document.querySelector(s);
@@ -72,13 +76,26 @@ function sourceLink(p, d) {
   const pdf = d?.sourcePage && d.source !== d.sourcePage ? ` · <a href="${esc(d.source)}" target="_blank" rel="noopener">PDF</a>` : '';
   return page ? `<a href="${esc(page)}" target="_blank" rel="noopener">${esc(new URL(page).hostname.replace(/^www\./, ''))}</a>${pdf}` : '–';
 }
+function placeSources(p, d) {
+  if (p.website || p.instagram) {
+    const parts = [];
+    if (p.website) parts.push(`<a href="${esc(p.website)}" target="_blank" rel="noopener">${esc(new URL(p.website).hostname.replace(/^www\./, ''))}</a>`);
+    if (p.instagram) parts.push(`<a href="${esc(p.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
+    return parts.join(' · ');
+  }
+  return sourceLink(p, d);
+}
 function infoHtml(p, d) {
   const rows = [...p.info];
   if (d?.priceNote) rows.push(['Preise', d.priceNote]);
-  rows.push(['Quelle', sourceLink(p, d)]);
+  rows.push(['Quelle', placeSources(p, d)]);
   if (d?.format) rows.push(['Format', esc(d.format)]);
   if (d?.fetched) rows.push(['Stand', esc(fmtStamp(d.fetched))]);
   return `<dl class="info">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === 'Quelle' || k === 'Format' || k === 'Stand' ? v : esc(v)}</dd>`).join('')}</dl>`;
+}
+function goennsBody(p) {
+  return `<div class="dish"><p>Die täglich wechselnden Gerichte werden auf Instagram veröffentlicht.</p></div>`
+    + `<a class="ig-btn" href="${esc(p.instagram)}" target="_blank" rel="noopener">Tagesgerichte auf Instagram ansehen</a>`;
 }
 function emptyHtml(p, d, why) {
   return `<div class="note"><p>${why}</p><p>Aktuelle Infos direkt beim Lokal: ${sourceLink(p, d)}</p></div>`;
@@ -89,12 +106,19 @@ async function render(id) {
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.id === p.id)));
   const main = $('#panel');
   let d = null, err = null;
-  try { d = await load(p.id); } catch (e) { err = e; }
+  if (!p.noFetch) {
+    try { d = await load(p.id); } catch (e) { err = e; }
+  }
   if (($('nav button[aria-selected="true"]')?.dataset.id) !== p.id) return; // inzwischen anderer Tab
   let body = '';
   const day = d?.days?.[today];
   const hol = holiday(today), w = wd(today);
-  if (err) body = emptyHtml(p, null, 'Die Daten konnten gerade nicht geladen werden. Bitte später erneut versuchen.');
+  if (p.noFetch) {
+    let note = '';
+    if (w === 0 || w === 6) note = `<div class="note"><p>Heute ist ${w === 6 ? 'Samstag' : 'Sonntag'} – am Wochenende ist der Foodtruck geschlossen.</p></div>`;
+    else if (hol) note = `<div class="note"><p>Heute ist ${esc(hol)} – der Foodtruck ist voraussichtlich geschlossen.</p></div>`;
+    body = note + goennsBody(p);
+  } else if (err) body = emptyHtml(p, null, 'Die Daten konnten gerade nicht geladen werden. Bitte später erneut versuchen.');
   else if (w === 0 || w === 6) body = emptyHtml(p, d, `Heute ist ${w === 6 ? 'Samstag' : 'Sonntag'} – am Wochenende gibt es hier keinen Mittagstisch. Schönes Wochenende!`);
   else if (hol) body = emptyHtml(p, d, `Heute ist ${esc(hol)} – das Lokal ist voraussichtlich geschlossen.`);
   else if (!day || !day.items?.length) body = emptyHtml(p, d, d?.weekTo && d.weekTo < today ? 'Der Speiseplan für diese Woche ist noch nicht veröffentlicht. Er wird werktags morgens automatisch abgerufen.' : 'Für heute ist kein Speiseplan hinterlegt.');

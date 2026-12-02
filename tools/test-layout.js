@@ -7,14 +7,14 @@ const DATE = process.env.DATUM ? '?datum=' + process.env.DATUM : '';
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome' });
   let bad = 0;
-  for (const w of [320, 360, 412]) for (const tab of ['kamee', 'speisemanufaktur', 'esswirtschaft', 'mensa']) {
+  for (const w of [320, 360, 412]) for (const tab of ['speisemanufaktur', 'kamee', 'esswirtschaft', 'mensa', 'goenns']) {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
     const p = await ctx.newPage(); const errs = [];
     p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text()); });
     p.on('pageerror', e => errs.push('pageerror: ' + e.message));
     p.on('requestfailed', r => errs.push('requestfailed: ' + r.url()));
-    await p.goto(BASE + DATE + (tab === 'kamee' ? '' : '#' + tab), { waitUntil: 'networkidle' });
-    await p.waitForSelector('.dish, .note', { timeout: 5000 });
+    await p.goto(BASE + DATE + (tab === 'speisemanufaktur' ? '' : '#' + tab), { waitUntil: 'networkidle' });
+    await p.waitForSelector('.dish, .note, .ig-btn', { timeout: 5000 });
     await p.evaluate(() => document.fonts.ready);
     const r = await p.evaluate(() => {
       const de = document.documentElement, f = document.querySelector('footer'), m = document.querySelector('main');
@@ -28,6 +28,7 @@ const DATE = process.env.DATUM ? '?datum=' + process.env.DATUM : '';
     console.log(`${ok ? '✓' : '✗'} ${w}px ${tab}`, ok ? '' : JSON.stringify({ ...r, errs }));
     if (w === 360 && tab === 'kamee') await p.screenshot({ path: OUT + '/screenshot-0.1-360.png' });
     if (w === 360 && tab === 'mensa') await p.screenshot({ path: OUT + '/screenshot-0.1-mensa.png' });
+    if (w === 360 && tab === 'goenns') await p.screenshot({ path: OUT + '/screenshot-goenns-360.png' });
     await ctx.close();
   }
   await b.close();

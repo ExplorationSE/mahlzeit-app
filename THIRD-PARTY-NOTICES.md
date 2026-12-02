@@ -20,7 +20,7 @@ Die App-Symbole (`site/icon.svg`, `site/icons/`) enthalten die Buchstaben „SE�
 
 ## Daten (nicht von der MIT-Lizenz erfasst)
 
-Die Speisepläne sind Angaben der jeweiligen Betriebe. Sie werden werktags automatisch von den öffentlichen Seiten abgerufen, nur zur Information angezeigt und jeweils mit Link zur Quelle versehen. Alle Angaben ohne Gewähr; maßgeblich ist der Aushang vor Ort.
+Die Speisepläne sind Angaben der jeweiligen Betriebe. Sie werden werktags automatisch von den öffentlichen Seiten abgerufen, nur zur Information angezeigt und jeweils mit Link zur Quelle versehen. Alle Angaben ohne Gewähr; maßgeblich ist der Aushang vor Ort. Für gönns werden keine Gerichte abgerufen; die App verweist auf das Instagram-Profil des Betriebs.
 
 | Quelle | Inhalt |
 |---|---|
@@ -28,3 +28,4 @@ Die Speisepläne sind Angaben der jeweiligen Betriebe. Sie werden werktags autom
 | Speisemanufaktur Adlershof, https://speisemanufaktur-adlershof.de/wochenkarte | Wochenkarte (PDF) |
 | Forum esswirtschaft, https://www.forum-esswirtschaft.de/wochenkarte/ | Wochenkarte |
 | studierendenWERK BERLIN, Mensa HU Oase Adlershof, https://www.stw.berlin/ | Speiseplan, Preise, Kennzeichnungen und Allergene |
+| gönns Slowfood, https://www.goenns.de/ und https://www.instagram.com/goenns_slowfood/ | Adresse und Öffnungszeiten laut Angaben des Betriebs bzw. öffentlicher Verzeichnisse; Tagesgerichte nur über den Instagram-Link, ohne automatisches Auslesen |

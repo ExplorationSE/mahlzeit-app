@@ -1,4 +1,5 @@
-// Holt die Mittagskarten der vier Lokale in Berlin-Adlershof und schreibt site/data/<id>.json.
+// Holt die Mittagskarten von Speisemanufaktur, Kamee, Esswirtschaft und Mensa HU Oase und schreibt site/data/<id>.json.
+// gönns wird nicht abgerufen (in der App nur Hinweis und Link zu Instagram).
 // Aufruf: node scripts/fetch-menus.mjs   (benötigt Node ≥ 20 und für die Speisemanufaktur „pdftotext“ aus poppler-utils)
 // Schlägt eine Quelle fehl, bleibt der letzte gute Stand erhalten (lokal oder von der veröffentlichten Seite, PREV_BASE).
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
