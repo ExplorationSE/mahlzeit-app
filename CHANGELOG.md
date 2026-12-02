@@ -4,8 +4,8 @@
 
 - Fünfter Reiter **gönns** (Foodtruck gönns Slowfood, Ludwig-Boltzmann-Straße 4 im WISTA-Gelände): Adresse und Öffnungszeiten sowie Knopf zu den Tagesgerichten auf Instagram. Kein automatischer Speiseplan-Abruf.
 - Reiter typografisch an fünf Einträge auf schmalen Bildschirmen (360 px) angepasst.
-- gönns: Hinweis und Instagram-Knopf zu einem klickbaren Knopf zusammengefasst.
-- Service-Worker-Cache `mahlzeit-v10`.
+- gönns: Hinweis und Instagram-Knopf zu einem klickbaren Knopf zusammengefasst; Unterzeile „Die Gerichte wechseln täglich.“ wieder entfernt.
+- Service-Worker-Cache `mahlzeit-v11`.
 
 ## Unveröffentlicht – 20.11.2026
 

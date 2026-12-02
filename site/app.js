@@ -94,7 +94,7 @@ function infoHtml(p, d) {
   return `<dl class="info">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === 'Quelle' || k === 'Format' || k === 'Stand' ? v : esc(v)}</dd>`).join('')}</dl>`;
 }
 function goennsBody(p) {
-  return `<a class="ig-btn" href="${esc(p.instagram)}" target="_blank" rel="noopener"><strong>Tagesgerichte auf Instagram ansehen</strong><span>Die Gerichte wechseln täglich.</span></a>`;
+  return `<a class="ig-btn" href="${esc(p.instagram)}" target="_blank" rel="noopener">Tagesgerichte auf Instagram ansehen</a>`;
 }
 function emptyHtml(p, d, why) {
   return `<div class="note"><p>${why}</p><p>Aktuelle Infos direkt beim Lokal: ${sourceLink(p, d)}</p></div>`;
