@@ -20,7 +20,7 @@ Live: https://explorationse.github.io/mahlzeit-app/
   Schlägt eine Quelle fehl, bleibt ihr letzter Stand erhalten (lokal oder von der veröffentlichten Seite) und wird als „Aktualisierung fehlgeschlagen“ markiert. Für gönns wird nichts abgerufen; fehlende Plandaten sind dort kein Fehler.
 - Die Seite (`site/`) liest nur diese JSON-Dateien und wählt den heutigen Tag nach Berliner Zeit. Wochenenden und Berliner Feiertage werden in der App berechnet.
 - `.github/workflows/pages.yml` ruft die Pläne Mo–Fr gegen 09:30 und 10:45 Uhr (Berliner Zeit, Sommer- und Winterzeit), zusätzlich früh morgens und sonntags ab und veröffentlicht `site/` über GitHub Pages. Die Daten werden nicht ins Repository geschrieben.
-- Service Worker (Cache `mahlzeit-v9`): Speisepläne immer zuerst aus dem Netz, offline der letzte Stand.
+- Service Worker (Cache `mahlzeit-v10`): Speisepläne immer zuerst aus dem Netz, offline der letzte Stand.
 
 ## Lokal ausprobieren
 
